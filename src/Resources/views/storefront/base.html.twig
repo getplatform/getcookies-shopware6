@@ -1,0 +1,58 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_body_script %}
+    {{ parent() }}
+    {% set getcookiesEnabled = config('GetCookiesConsent.config.enabled') is not same as(false) %}
+    {% set getcookiesDomainId = getcookies_extract_uuid(config('GetCookiesConsent.config.domainId')|default('')|trim) %}
+    {% set getcookiesStandalone = config('GetCookiesConsent.config.standaloneFreeMode') is not same as(false) %}
+    {% if getcookiesEnabled and (getcookiesDomainId is not empty or getcookiesStandalone) %}
+        <script data-cfasync="false">
+            (function () {
+                function toMap(detail) {
+                    var raw = (detail && detail.categories) ? detail.categories : detail;
+                    if (!raw || typeof raw !== 'object') return null;
+                    if (Array.isArray(raw)) {
+                        var map = {};
+                        raw.forEach(function (item) {
+                            if (typeof item === 'string') map[item.toLowerCase()] = true;
+                        });
+                        return map;
+                    }
+                    return raw;
+                }
+
+                function publishShopwareConsent(detail) {
+                    var cats = toMap(detail);
+                    if (!cats) return;
+                    var payload = {
+                        necessary: true,
+                        analytics: Boolean(cats.analytics || cats.statistics),
+                        marketing: Boolean(cats.marketing || cats.advertising),
+                        preferences: Boolean(cats.functional || cats.preferences || cats.personalization)
+                    };
+                    if (document.$emitter && typeof document.$emitter.publish === 'function') {
+                        try { document.$emitter.publish('COOKIE_CONFIGURATION_UPDATE', payload); } catch (e) {}
+                        try { document.$emitter.publish('CookieConfiguration_Update', payload); } catch (e) {}
+                    }
+                }
+
+                function bind() {
+                    if (!window.GetCookies) return;
+                    if (typeof window.GetCookies.onConsentChange === 'function') {
+                        window.GetCookies.onConsentChange(publishShopwareConsent);
+                    }
+                    if (typeof window.GetCookies.getConsent === 'function') {
+                        var current = window.GetCookies.getConsent();
+                        if (current) publishShopwareConsent(current);
+                    }
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', bind);
+                } else {
+                    bind();
+                }
+            })();
+        </script>
+    {% endif %}
+{% endblock %}
