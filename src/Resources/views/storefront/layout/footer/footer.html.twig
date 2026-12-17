@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
+
+{% block layout_footer_service_menu_content %}
+    {{ parent() }}
+    {% set getcookiesEnabled = config('GetCookiesConsent.config.enabled') is not same as(false) %}
+    {% set getcookiesShowFooter = config('GetCookiesConsent.config.showFooterPreferencesLink') is not same as(false) %}
+    {% set getcookiesDomainId = getcookies_extract_uuid(config('GetCookiesConsent.config.domainId')|default('')|trim) %}
+    {% set getcookiesStandalone = config('GetCookiesConsent.config.standaloneFreeMode') is not same as(false) %}
+    {% if getcookiesEnabled and getcookiesShowFooter and (getcookiesDomainId is not empty or getcookiesStandalone) %}
+        {% block getcookies_footer_preferences_link %}
+            <li class="footer-service-menu-item">
+                <a class="footer-service-menu-link getcookies-preferences-link"
+                   href="#cookie-settings"
+                   onclick="window.GetCookies&&window.GetCookies.show();return false;">
+                    {{ "getcookies.footer.preferences"|trans|sw_sanitize }}
+                </a>
+            </li>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

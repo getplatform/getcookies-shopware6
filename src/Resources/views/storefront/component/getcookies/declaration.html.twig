@@ -1,0 +1,18 @@
+{#
+  GetCookies Auto-Updated Cookie Declaration (Starter+ plans).
+  Include on any Shopware 6 storefront / privacy CMS template:
+  {% sw_include '@GetCookiesConsent/storefront/component/getcookies/declaration.html.twig' with { layout: 'accordion' } %}
+#}
+{% set getcookiesDomainId = getcookies_extract_uuid(config('GetCookiesConsent.config.domainId')|default('')|trim) %}
+{% if getcookiesDomainId is not empty %}
+    {% set getcookiesLang = (app.request and app.request.locale ? app.request.locale|slice(0, 2)|lower : 'en') %}
+    {% set getcookiesResolvedLayout = (layout is defined and layout is not empty) ? layout : (config('GetCookiesConsent.config.declarationLayout')|default('')|trim) %}
+    <div
+        id="getcookies-declaration"
+        data-getcookies-declaration="true"
+        data-domain-id="{{ getcookiesDomainId|e('html_attr') }}"
+        data-language="{{ getcookiesLang|e('html_attr') }}"
+        {% if getcookiesResolvedLayout is not empty %}data-layout="{{ getcookiesResolvedLayout|e('html_attr') }}"{% endif %}
+    ></div>
+    <script src="https://getcookies.co/api/v1/widget/cookie-declaration.js" async></script>
+{% endif %}

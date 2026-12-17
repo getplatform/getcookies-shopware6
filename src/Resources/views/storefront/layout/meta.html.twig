@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{% block layout_head_meta_tags %}
+    {% set getcookiesEnabled = config('GetCookiesConsent.config.enabled') is not same as(false) %}
+    {% set getcookiesDomainId = getcookies_extract_uuid(config('GetCookiesConsent.config.domainId')|default('')|trim) %}
+    {% set getcookiesStandalone = config('GetCookiesConsent.config.standaloneFreeMode') is not same as(false) %}
+    {% set getcookiesPreview = app.request and app.request.query.get('getcookies_preview') == '1' %}
+    {% if getcookiesEnabled and getcookiesDomainId is not empty %}
+        {# Synchronous by design (no async/defer) so Consent Mode defaults run before any analytics or ad tags. #}
+        <script src="https://api.getcookies.co/api/v1/widget/loader.js?id={{ getcookiesDomainId|url_encode }}" data-domain-id="{{ getcookiesDomainId|e('html_attr') }}" data-platform="shopware" data-cfasync="false" data-no-optimize="1" data-no-defer="1"{% if getcookiesPreview %} data-preview="true"{% endif %}></script>
+    {% elseif getcookiesEnabled and getcookiesStandalone %}
+        {{ getcookies_standalone_script(asset('bundles/getcookiesconsent/js/standalone-banner.min.js'), getcookiesPreview)|raw }}
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Configuration/schema/config-1.0.xsd">
+    <card>
+        <title>GetCookies Cookie Consent</title>
+        <title lang="de-DE">GetCookies Cookie-Einwilligung</title>
+        <title lang="nb-NO">GetCookies Samtykke</title>
+
+        <input-field type="bool">
+            <name>enabled</name>
+            <label>Enable Cookie Consent Banner</label>
+            <label lang="de-DE">Cookie-Einwilligungsbanner aktivieren</label>
+            <label lang="nb-NO">Aktiver samtykkebanner</label>
+            <defaultValue>true</defaultValue>
+            <helpText>Loads the GetCookies banner synchronously at the top of your storefront &lt;head&gt;. Preview the banner on your live storefront anytime by appending ?getcookies_preview=1 to your storefront URL.</helpText>
+            <helpText lang="de-DE">Lädt das GetCookies-Banner synchron am Anfang des Storefront-&lt;head&gt;. Vorschau jederzeit über ?getcookies_preview=1 an der Storefront-URL.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>standaloneFreeMode</name>
+            <label>Free Standalone Mode (No Account Needed)</label>
+            <label lang="de-DE">Kostenloser Standalone-Modus (ohne Konto)</label>
+            <label lang="nb-NO">Gratis frittstående modus (uten konto)</label>
+            <defaultValue>true</defaultValue>
+            <helpText>When Domain ID is empty, renders a working GDPR &amp; Google Consent Mode v2 banner locally with a discreet "Powered by GetCookies" badge. Connect in 1 click at https://getcookies.co/connect-site?platform=shopware for automated cookie scans, consent logs, and paid plans without the GetCookies badge.</helpText>
+            <helpText lang="de-DE">Zeigt bei leerer Domain-ID lokal ein DSGVO- &amp; Google-Consent-Mode-v2-Banner mit dezentem „Powered by GetCookies“-Hinweis. Für Scans, Einwilligungsprotokolle und Tarife ohne GetCookies-Hinweis per 1-Klick verbinden: https://getcookies.co/connect-site?platform=shopware.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>domainId</name>
+            <label>GetCookies Domain ID (optional in Free Standalone Mode)</label>
+            <label lang="de-DE">GetCookies Domain-ID (optional im Standalone-Modus)</label>
+            <label lang="nb-NO">GetCookies Domene-ID (valgfri i frittstående modus)</label>
+            <placeholder>e.g. 550e8400-e29b-41d4-a716-446655440000</placeholder>
+            <defaultValue></defaultValue>
+            <helpText>Connect in 1 click at https://getcookies.co/connect-site?platform=shopware or paste your Domain UUID / full loader &lt;script&gt; snippet here (UUID extracted automatically). Manage banner design, Cookie Scan &amp; Leak Check, and consent logs at https://getcookies.co/dashboard. Preview banner: append ?getcookies_preview=1 to your storefront URL.</helpText>
+            <helpText lang="de-DE">Per 1-Klick verbinden: https://getcookies.co/connect-site?platform=shopware oder Domain-UUID / Loader-Snippet einfügen. Verwaltung unter https://getcookies.co/dashboard.</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>pluginToken</name>
+            <label>Plugin API Token (gcpat_...)</label>
+            <label lang="de-DE">Plugin-API-Token (gcpat_...)</label>
+            <label lang="nb-NO">Plugin API-token (gcpat_...)</label>
+            <placeholder>gcpat_...</placeholder>
+            <defaultValue></defaultValue>
+            <helpText>Automatically populated when connecting via 1-Click Connect (https://getcookies.co/connect-site?platform=shopware), or paste a Personal Access Token (gcpat_...) from your GetCookies account. Unlocks in-admin 1-Click Design Match, Banner Styling, and Cookie Page visibility controls on Paid plans.</helpText>
+            <helpText lang="de-DE">Wird beim 1-Klick-Verbinden automatisch ausgefüllt oder kann als Personal Access Token (gcpat_...) eingefügt werden.</helpText>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>declarationLayout</name>
+            <label>Cookie Declaration Default Layout</label>
+            <label lang="de-DE">Standard-Layout der Cookie-Erklärung</label>
+            <label lang="nb-NO">Standardoppsett for cookie-erklæring</label>
+            <defaultValue></defaultValue>
+            <options>
+                <option>
+                    <id></id>
+                    <name>Use GetCookies Studio setting</name>
+                    <name lang="de-DE">GetCookies-Studio-Einstellung verwenden</name>
+                </option>
+                <option>
+                    <id>accordion</id>
+                    <name>Accordion</name>
+                </option>
+                <option>
+                    <id>table</id>
+                    <name>Table</name>
+                    <name lang="de-DE">Tabelle</name>
+                </option>
+                <option>
+                    <id>cards</id>
+                    <name>Cards</name>
+                    <name lang="de-DE">Karten</name>
+                </option>
+                <option>
+                    <id>flat</id>
+                    <name>Flat</name>
+                    <name lang="de-DE">Flach</name>
+                </option>
+            </options>
+            <helpText>Default layout used by the GetCookies Cookie Declaration Twig component unless overridden via { layout: '...' }.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showFooterPreferencesLink</name>
+            <label>Show "Cookie Preferences" link in Storefront Footer</label>
+            <label lang="de-DE">Link „Cookie-Einstellungen“ im Storefront-Footer anzeigen</label>
+            <label lang="nb-NO">Vis «Cookie Preferences»-lenke i bunntekst</label>
+            <defaultValue>true</defaultValue>
+            <helpText>Adds a GDPR Cookie Preferences link in the storefront footer service menu so visitors can reopen the banner anytime.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Paid Mode Studio: Dynamic Cookie Page &amp; 1-Click Design Match</title>
+        <title lang="de-DE">Paid Mode Studio: Dynamische Cookie-Seite &amp; 1-Klick-Design-Abgleich</title>
+        <title lang="nb-NO">Paid Mode Studio: Dynamisk cookie-side &amp; 1-klikks designtilpasning</title>
+
+        <component name="getcookies-paid-studio">
+            <name>paidStudio</name>
+            <label>GetCookies Paid Mode Studio</label>
+        </component>
+    </card>
+</config>

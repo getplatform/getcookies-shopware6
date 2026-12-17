@@ -1,0 +1,45 @@
+{
+    "name": "getcookies/shopware6-consent",
+    "description": "GetCookies GDPR/CCPA Cookie Consent banner, automatic tracker blocking, and Google Consent Mode v2 for Shopware 6",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Getia AS",
+            "email": "support@getcookies.co",
+            "homepage": "https://getcookies.co"
+        }
+    ],
+    "require": {
+        "shopware/core": ">=6.5.0 <6.8.0",
+        "shopware/storefront": ">=6.5.0 <6.8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GetCookies\\Consent\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "GetCookies\\Consent\\GetCookiesConsent",
+        "label": {
+            "en-GB": "GetCookies Cookie Consent",
+            "de-DE": "GetCookies Cookie-Einwilligung",
+            "nb-NO": "GetCookies Samtykke"
+        },
+        "description": {
+            "en-GB": "Adds the GetCookies GDPR/CCPA consent banner, automatic tracker blocking, and Google Consent Mode v2 to your Shopware 6 storefront.",
+            "de-DE": "Fügt das GetCookies DSGVO-Cookie-Banner, automatisches Tracker-Blocking und Google Consent Mode v2 in Ihren Shopware 6 Storefront ein.",
+            "nb-NO": "Legger til GetCookies samtykkebanner, automatisk sporingssperre og Google Consent Mode v2 i Shopware 6-nettbutikken."
+        },
+        "manufacturerLink": {
+            "en-GB": "https://getcookies.co",
+            "de-DE": "https://getcookies.co",
+            "nb-NO": "https://getcookies.co"
+        },
+        "supportLink": {
+            "en-GB": "https://getcookies.co/integrations/shopware",
+            "de-DE": "https://getcookies.co/integrations/shopware",
+            "nb-NO": "https://getcookies.co/integrations/shopware"
+        }
+    }
+}
