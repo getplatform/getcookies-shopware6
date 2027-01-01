@@ -142,20 +142,40 @@
         return Promise.resolve();
     }
 
+    function generateConnectState() {
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            var bytes = new Uint8Array(16);
+            window.crypto.getRandomValues(bytes);
+            var hex = '';
+            for (var i = 0; i < bytes.length; i++) {
+                hex += ('0' + bytes[i].toString(16)).slice(-2);
+            }
+            return hex;
+        }
+        return Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
     function mountPaidStudio(root) {
         var siteOrigin = window.location.origin;
+        var stateStorageKey = 'getcookies_sw_connect_state';
         var expectedState = (function () {
             try {
-                var key = 'getcookies_sw_connect_state';
-                var existing = window.sessionStorage.getItem(key);
+                var existing = window.sessionStorage.getItem(stateStorageKey);
                 if (existing) return existing;
-                var rand = Math.random().toString(36).slice(2) + Date.now().toString(36);
-                window.sessionStorage.setItem(key, rand);
+                var rand = generateConnectState();
+                window.sessionStorage.setItem(stateStorageKey, rand);
                 return rand;
             } catch (e) {
-                return 'sw_' + Date.now();
+                return generateConnectState();
             }
         })();
+
+        function rotateConnectState() {
+            expectedState = generateConnectState();
+            try {
+                window.sessionStorage.setItem(stateStorageKey, expectedState);
+            } catch (e) {}
+        }
 
         var state = {
             domainId: '',
@@ -182,7 +202,8 @@
                     window.history.replaceState({}, document.title, curUrl.toString());
                 }
             }
-            if (cbDomain && (!cbState || cbState === expectedState)) {
+            if (cbDomain && cbState && expectedState && cbState === expectedState) {
+                rotateConnectState();
                 setInputVal('GetCookiesConsent.config.domainId', cbDomain);
                 if (cbToken) setInputVal('GetCookiesConsent.config.pluginToken', cbToken);
                 var savePatch = { 'GetCookiesConsent.config.domainId': cbDomain, 'GetCookiesConsent.config.enabled': true };
@@ -665,9 +686,10 @@
         function onMessage(event) {
             if (event.origin !== API_BASE) return;
             var d = event.data;
-            if (!d || d.type !== 'getcookies:cms-connected' || d.state !== expectedState) return;
+            if (!d || d.type !== 'getcookies:cms-connected' || !d.state || !expectedState || d.state !== expectedState) return;
             var domainId = extractUuid(d.domainId);
             if (!domainId) return;
+            rotateConnectState();
             var pluginToken = String(d.pluginToken || '').trim();
 
             setInputVal('GetCookiesConsent.config.domainId', domainId);
